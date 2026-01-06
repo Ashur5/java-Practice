@@ -1,0 +1,355 @@
+// ============================================
+// COMPREHENSIVE JAVASCRIPT KEYWORDS & METHODS
+// ============================================
+
+// ============ SECTION 1: KEYWORDS ============
+
+// 1. Variable Declaration
+var oldWay = "function-scoped";      // old, avoid
+let blockScoped = "block-scoped";    // modern
+const immutable = "cannot reassign"; // modern, preferred
+
+// 2. Control Flow
+if (true) { console.log("if"); }
+else { console.log("else"); }
+
+switch (1) {
+  case 1: console.log("case 1"); break;
+  default: console.log("default");
+}
+
+// 3. Loops
+for (let i = 0; i < 3; i++) { console.log(i); }
+while (true) { break; }  // break to exit
+do { } while (false);
+for (let item of [1, 2, 3]) { console.log(item); }     // for...of
+for (let key in { a: 1 }) { console.log(key); }        // for...in
+
+// 4. Functions
+function named() { return "function"; }
+const arrow = () => "arrow function";
+function* generator() { yield 1; }
+
+// 5. Error Handling
+try { throw new Error("error"); }
+catch (e) { console.log(e); }
+finally { console.log("always runs"); }
+
+// 6. Operators
+const a = 5 + 3;        // arithmetic: +, -, *, /, %, **
+const b = a > 5;        // comparison: >, <, >=, <=, ==, ===, !=, !==
+const c = true && false; // logical: &&, ||, !
+const d = 5 & 3;        // bitwise: &, |, ^, ~, <<, >>
+
+// 7. Special Keywords
+return 42;              // exit function
+break;                  // exit loop
+continue;               // skip to next iteration
+this;                   // current context
+super;                  // parent class
+new Object();           // create instance
+delete obj.key;         // remove property
+typeof 5;               // "number"
+instanceof Array;       // check type
+void 0;                 // returns undefined
+async function f() {}   // async function
+await Promise;          // wait for promise
+yield 1;                // generator yield
+
+
+// ============ SECTION 2: CONSOLE METHODS ============
+
+console.log("regular log");
+console.warn("warning message");
+console.error("error message");
+console.info("info message");
+
+console.table([{ id: 1, name: "Alice" }]);  // table format
+console.dir(window);                         // object properties
+console.count("label");                      // count occurrences
+console.time("label");                       // start timer
+console.timeEnd("label");                    // end timer
+console.assert(1 === 1, "assertion failed"); // conditional log
+console.group("group name");                 // collapsible group
+console.groupEnd();
+console.clear();                             // clear console
+
+
+// ============ SECTION 3: ARRAY METHODS ============
+
+const arr = [1, 2, 3, 4, 5];
+
+// Iteration
+arr.forEach((val, idx) => console.log(val));  // loop, no return
+const mapped = arr.map(v => v * 2);           // [2, 4, 6, 8, 10]
+const filtered = arr.filter(v => v > 2);      // [3, 4, 5]
+const reduced = arr.reduce((sum, v) => sum + v, 0); // 15
+
+// Search
+const found = arr.find(v => v > 3);           // 4
+const index = arr.findIndex(v => v > 3);      // 3
+const includes = arr.includes(2);             // true
+const indexOf = arr.indexOf(2);               // 1
+
+// Transform
+const reversed = arr.reverse();               // [5, 4, 3, 2, 1]
+const sliced = arr.slice(1, 3);               // [2, 3] (non-mutating)
+const spliced = arr.splice(1, 2);             // removes elements (mutating)
+const joined = arr.join("-");                 // "1-2-3-4-5"
+const concat = arr.concat([6, 7]);            // [1, 2, 3, 4, 5, 6, 7]
+const flat = [[1, 2], [3, 4]].flat();         // [1, 2, 3, 4]
+const flatMapped = arr.flatMap(v => [v, v]); // [1, 1, 2, 2, 3, 3, 4, 4, 5, 5]
+
+// Sort
+const sorted = [3, 1, 2].sort((a, b) => a - b); // [1, 2, 3]
+
+// Add/Remove
+arr.push(6);        // add to end (mutating)
+arr.pop();          // remove from end (mutating)
+arr.unshift(0);     // add to start (mutating)
+arr.shift();        // remove from start (mutating)
+
+// Check
+const every = arr.every(v => v > 0);  // true (all match)
+const some = arr.some(v => v > 4);    // true (at least one)
+const length = arr.length;            // 5
+
+// Fill & Copy
+arr.fill(0);        // [0, 0, 0, 0, 0]
+arr.copyWithin(0, 1); // copy elements
+
+
+// ============ SECTION 4: STRING METHODS ============
+
+const str = "Hello World";
+
+// Case
+const lower = str.toLowerCase();      // "hello world"
+const upper = str.toUpperCase();      // "HELLO WORLD"
+
+// Search
+const idx = str.indexOf("World");     // 6
+const lastIdx = str.lastIndexOf("o"); // 7
+const includes = str.includes("World"); // true
+const startsWith = str.startsWith("Hello"); // true
+const endsWith = str.endsWith("World");    // true
+
+// Extract
+const char = str.charAt(0);           // "H"
+const charCode = str.charCodeAt(0);   // 72
+const slice = str.slice(0, 5);        // "Hello"
+const substring = str.substring(0, 5); // "Hello"
+const substr = str.substr(0, 5);      // "Hello" (deprecated)
+
+// Replace
+const replaced = str.replace("World", "JS");     // "Hello JS"
+const replacedAll = str.replaceAll("l", "L");    // "HeLLo WorLd"
+
+// Split & Join
+const words = str.split(" ");         // ["Hello", "World"]
+const joined = words.join("-");       // "Hello-World"
+
+// Trim & Pad
+const trimmed = "  hello  ".trim();   // "hello"
+const padStart = "5".padStart(3, "0"); // "005"
+const padEnd = "5".padEnd(3, "0");     // "500"
+
+// Template
+const name = "Alice";
+const template = `Hello, ${name}!`;   // "Hello, Alice!"
+
+// Repeat & Match
+const repeated = "ab".repeat(3);      // "ababab"
+const match = str.match(/l+/g);       // ["ll"]
+
+
+// ============ SECTION 5: OBJECT METHODS ============
+
+const obj = { a: 1, b: 2, c: 3 };
+
+// Keys, Values, Entries
+const keys = Object.keys(obj);        // ["a", "b", "c"]
+const values = Object.values(obj);    // [1, 2, 3]
+const entries = Object.entries(obj);  // [["a", 1], ["b", 2], ["c", 3]]
+
+// Check & Access
+const hasKey = obj.hasOwnProperty("a"); // true
+const hasKey2 = "a" in obj;             // true
+const val = obj["a"];                   // 1
+const val2 = obj.a;                     // 1 (dot notation)
+
+// Create & Assign
+const copy = Object.assign({}, obj);  // shallow copy
+const copy2 = { ...obj };              // spread (shallow copy)
+const merged = { ...obj, d: 4 };       // merge objects
+const deep = JSON.parse(JSON.stringify(obj)); // deep copy
+
+// Define & Freeze
+Object.defineProperty(obj, "x", { value: 99 });
+Object.freeze(obj);                   // immutable
+Object.seal(obj);                     // no add/remove, can modify
+Object.preventExtensions(obj);        // no add/remove
+
+// Get descriptors
+const descriptor = Object.getOwnPropertyDescriptor(obj, "a");
+const descriptors = Object.getOwnPropertyDescriptors(obj);
+
+
+// ============ SECTION 6: NUMBER METHODS ============
+
+const num = 42.567;
+
+const toFixed = num.toFixed(2);       // "42.57"
+const toPrecision = num.toPrecision(3); // "42.6"
+const toExponential = num.toExponential(2); // "4.26e+1"
+const toString = num.toString(16);    // "2a" (hex)
+
+// Number utilities
+const isInteger = Number.isInteger(42);      // true
+const isNaN = Number.isNaN(NaN);             // true
+const isFinite = Number.isFinite(42);        // true
+const parseInt = Number.parseInt("42");      // 42
+const parseFloat = Number.parseFloat("42.5"); // 42.5
+const max = Math.max(1, 2, 3);              // 3
+const min = Math.min(1, 2, 3);              // 1
+const abs = Math.abs(-5);                    // 5
+const round = Math.round(4.5);               // 4 or 5
+const floor = Math.floor(4.9);               // 4
+const ceil = Math.ceil(4.1);                 // 5
+const sqrt = Math.sqrt(16);                  // 4
+const pow = Math.pow(2, 3);                  // 8
+const random = Math.random();                // 0-1
+
+
+// ============ SECTION 7: JSON METHODS ============
+
+const data = { name: "Alice", age: 30 };
+
+const jsonString = JSON.stringify(data);     // '{"name":"Alice","age":30}'
+const jsonString2 = JSON.stringify(data, null, 2); // pretty format
+const parsed = JSON.parse(jsonString);       // { name: "Alice", age: 30 }
+
+
+// ============ SECTION 8: PROMISE & ASYNC ============
+
+const promise = new Promise((resolve, reject) => {
+  resolve("success");
+});
+
+promise
+  .then(result => console.log(result))
+  .catch(err => console.error(err))
+  .finally(() => console.log("done"));
+
+// Promise utilities
+Promise.all([p1, p2, p3]);      // wait for all
+Promise.race([p1, p2, p3]);     // first to complete
+Promise.resolve(value);          // resolved promise
+Promise.reject(error);           // rejected promise
+
+// Async/await
+async function asyncFn() {
+  try {
+    const result = await promise;
+    console.log(result);
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+
+// ============ SECTION 9: SET & MAP ============
+
+// Set (unique values)
+const set = new Set([1, 2, 2, 3]); // Set { 1, 2, 3 }
+set.add(4);
+set.has(2);                // true
+set.delete(2);
+set.clear();
+set.size;                  // number of items
+
+// Map (key-value pairs)
+const map = new Map();
+map.set("key1", "value1");
+map.get("key1");           // "value1"
+map.has("key1");           // true
+map.delete("key1");
+map.clear();
+map.size;                  // number of items
+
+// WeakSet & WeakMap (for memory management)
+const weakSet = new WeakSet();
+const weakMap = new WeakMap();
+
+
+// ============ SECTION 10: REGULAR EXPRESSIONS ============
+
+const regex = /hello/i;    // case-insensitive
+const regex2 = new RegExp("hello", "i");
+
+const matches = "Hello World".match(regex);  // ["Hello"]
+const test = regex.test("hello");            // true
+const replaced = "Hello".replace(regex, "Hi"); // "Hi"
+const split = "a-b-c".split("-");            // ["a", "b", "c"]
+
+
+// ============ EXAMPLE: USING REDUCE ============
+
+// Sum array
+const nums = [1, 2, 3, 4, 5];
+const sum = nums.reduce((acc, val) => acc + val, 0); // 15
+
+// Group by property
+const users = [
+  { name: "Alice", age: 25 },
+  { name: "Bob", age: 30 },
+  { name: "Charlie", age: 25 }
+];
+const grouped = users.reduce((acc, user) => {
+  const age = user.age;
+  if (!acc[age]) acc[age] = [];
+  acc[age].push(user.name);
+  return acc;
+}, {});
+// { 25: ["Alice", "Charlie"], 30: ["Bob"] }
+
+// Flatten array
+const nested = [[1, 2], [3, 4], [5]];
+const flat = nested.reduce((acc, arr) => acc.concat(arr), []);
+// [1, 2, 3, 4, 5]
+
+// Count occurrences
+const letters = ['a', 'b', 'a', 'c', 'b', 'a'];
+const counts = letters.reduce((acc, letter) => {
+  acc[letter] = (acc[letter] || 0) + 1;
+  return acc;
+}, {});
+// { a: 3, b: 2, c: 1 }
+
+
+// ============ BONUS: COMMON PATTERNS ============
+
+// Ternary operator
+const status = age >= 18 ? "adult" : "minor";
+
+// Nullish coalescing
+const value = null ?? "default"; // "default"
+
+// Optional chaining
+const city = user?.address?.city;
+
+// Destructuring
+const { name, age } = user;
+const [first, second] = [1, 2, 3];
+
+// Spread operator
+const arr1 = [1, 2];
+const arr2 = [...arr1, 3, 4]; // [1, 2, 3, 4]
+
+// Default parameters
+function greet(name = "Guest") { return `Hello, ${name}!`; }
+
+// Rest parameters
+function sum(...nums) { return nums.reduce((a, b) => a + b, 0); }
+
+console.log("✅ All keywords and methods documented!");
