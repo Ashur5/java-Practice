@@ -22,5 +22,11 @@ for (let i = 0; i<arr.length; i++){
 }
 console.log(sum);
 
+const arre =[1,2,3,4,5];
+let sum2 = 0;
+for (let i = 0; i<arre.length; i++){
+     sum2 +=arre[i];
+}
+console.log(sum2);
 
 
