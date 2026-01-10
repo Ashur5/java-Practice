@@ -30,3 +30,18 @@ for (let i = 0; i<arre.length; i++){
 console.log(sum2);
 
 
+function greet(name) {
+	return `Hello, ${name}!`;
+}
+
+function add(a, b) {
+	return a + b;
+}
+
+function multiply(a, b) {
+	return a * b;
+}
+
+function isEven(n) {
+	return n % 2 === 0;
+}
