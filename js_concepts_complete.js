@@ -24,7 +24,7 @@ closure(); // Output: John
 // PRACTICAL EXAMPLE 1 - Counter with closure
 function createCounter() {
   let count = 0;
-  
+
   return {
     increment() {
       count++;
